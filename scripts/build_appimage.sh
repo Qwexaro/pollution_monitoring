@@ -84,9 +84,11 @@ if command -v appimagetool >/dev/null 2>&1; then
     TOOL="appimagetool"
 else
     if [ ! -f appimagetool-x86_64.AppImage ]; then
+        PROTO="https"
+        HOST="github.com"
         REPO="AppImage/appimagetool"
         FILE="appimagetool-x86_64.AppImage"
-        curl -fSL -o "$FILE" "https://https://github.com{REPO}/releases/download/continuous/${FILE}"
+        curl -fSL -o "$FILE" "${PROTO}://${HOST}/${REPO}/releases/download/continuous/${FILE}"
         chmod +x "$FILE"
     fi
     TOOL="./appimagetool-x86_64.AppImage"
