@@ -1,0 +1,9 @@
+/target
+/AppDir
+/PollutionMonitoring_Release
+*.AppImage
+*.AppImage.zsync
+*.zip
+*.tar.gz
+*.db
+*.db-journal
