@@ -80,7 +80,18 @@ EOF
 chmod +x "AppDir/AppRun"
 
 echo "5. Упаковка в AppImage..."
-ARCH=${ARCH} APPIMAGE_EXTRACT_AND_RUN=1 appimagetool \
+if command -v appimagetool >/dev/null 2>&1; then
+    TOOL="appimagetool"
+else
+    if [ ! -f appimagetool-x86_64.AppImage ]; then
+        URL="https://github.com"
+        curl -fSL -o appimagetool-x86_64.AppImage "$URL"
+        chmod +x appimagetool-x86_64.AppImage
+    fi
+    TOOL="./appimagetool-x86_64.AppImage"
+fi
+
+ARCH=${ARCH} APPIMAGE_EXTRACT_AND_RUN=1 "$TOOL" \
     --updateinformation "gh-releases-zsync|qwexaro|pollution_monitoring|latest|${APP_NAME}-*-\${ARCH}.AppImage.zsync" \
     AppDir "${APP_NAME}-${ARCH}.AppImage"
 
